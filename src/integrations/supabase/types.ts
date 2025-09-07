@@ -14,16 +14,184 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      issue_comments: {
+        Row: {
+          comment: string
+          created_at: string
+          id: string
+          issue_id: string
+          user_id: string
+        }
+        Insert: {
+          comment: string
+          created_at?: string
+          id?: string
+          issue_id: string
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          id?: string
+          issue_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "issue_comments_issue_id_fkey"
+            columns: ["issue_id"]
+            isOneToOne: false
+            referencedRelation: "issues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      issue_confirmations: {
+        Row: {
+          created_at: string
+          id: string
+          issue_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          issue_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          issue_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "issue_confirmations_issue_id_fkey"
+            columns: ["issue_id"]
+            isOneToOne: false
+            referencedRelation: "issues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      issues: {
+        Row: {
+          address: string | null
+          assigned_to: string | null
+          category: Database["public"]["Enums"]["issue_category"]
+          confirmations: number | null
+          created_at: string
+          description: string
+          id: string
+          issue_id: string
+          latitude: number | null
+          longitude: number | null
+          photo_url: string | null
+          priority: Database["public"]["Enums"]["issue_priority"]
+          rating: number | null
+          reporter_id: string
+          resolution_photo_url: string | null
+          resolved_at: string | null
+          status: Database["public"]["Enums"]["issue_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          assigned_to?: string | null
+          category: Database["public"]["Enums"]["issue_category"]
+          confirmations?: number | null
+          created_at?: string
+          description: string
+          id?: string
+          issue_id: string
+          latitude?: number | null
+          longitude?: number | null
+          photo_url?: string | null
+          priority?: Database["public"]["Enums"]["issue_priority"]
+          rating?: number | null
+          reporter_id: string
+          resolution_photo_url?: string | null
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["issue_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          assigned_to?: string | null
+          category?: Database["public"]["Enums"]["issue_category"]
+          confirmations?: number | null
+          created_at?: string
+          description?: string
+          id?: string
+          issue_id?: string
+          latitude?: number | null
+          longitude?: number | null
+          photo_url?: string | null
+          priority?: Database["public"]["Enums"]["issue_priority"]
+          rating?: number | null
+          reporter_id?: string
+          resolution_photo_url?: string | null
+          resolved_at?: string | null
+          status?: Database["public"]["Enums"]["issue_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          location: string | null
+          phone_number: string | null
+          points: number | null
+          role: Database["public"]["Enums"]["user_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          full_name: string
+          id?: string
+          location?: string | null
+          phone_number?: string | null
+          points?: number | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          location?: string | null
+          phone_number?: string | null
+          points?: number | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_issue_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
-      [_ in never]: never
+      issue_category: "road" | "garbage" | "water" | "electricity" | "others"
+      issue_priority: "low" | "medium" | "high" | "urgent"
+      issue_status: "new" | "assigned" | "in_progress" | "resolved"
+      user_role: "citizen" | "admin" | "field_worker"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +318,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      issue_category: ["road", "garbage", "water", "electricity", "others"],
+      issue_priority: ["low", "medium", "high", "urgent"],
+      issue_status: ["new", "assigned", "in_progress", "resolved"],
+      user_role: ["citizen", "admin", "field_worker"],
+    },
   },
 } as const
